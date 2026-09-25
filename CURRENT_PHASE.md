@@ -1,39 +1,35 @@
-# Phase: 9 — Final Validation, Reproducibility & Project Release
+# Phase: Final Research Release — documentation and reproducibility alignment
 
 ## Objective
-Conclude the AgriRobust research and engineering lifecycle:
-1. Correct all overclaims regarding confidence calibration and abstention safety guarantees.
-2. Transparently document the 99.7% high-confidence false-acceptance failure observed during physical screen-recapture testing on `03_plantdoc_potato_late_blight.jpg`.
-3. Preserve the six physical camera test cases as qualitative real-world case studies.
-4. Synthesize all cross-phase empirical results comparing Teacher (`ConvNeXt-Tiny`), Student Baseline (`MobileNetV3-Small`), Response-KD Student, and the Deployed Dynamic INT8 Champion (`model_int8_dynamic.pt`).
-5. Cryptographically lock and verify all model checkpoints and deployment containers.
-6. Execute the full automated regression test suite and freeze the repository.
+
+Release AgriRobust as a reproducible, evidence-linked study of reliability, robustness, uncertainty, compression, and deployment for on-device crop-disease classification under controlled benchmark shift.
 
 ## Status
-COMPLETED & FROZEN (2026-09-07)
 
-## Completed Work
-- **Overclaim Rectification & Honest Documentation**:
-  - Updated `data/examples/README.md` to re-frame the six physical smartphone tests as qualitative evidence.
-  - Transparently detailed the critical failure case on `03_plantdoc_potato_late_blight.jpg` (erroneously accepted as `Corn — Gray leaf spot` at 99.7% confidence under Moiré artifacts).
-  - Clarified that temperature scaling ($T=0.5406$) and selective abstention ($\tau=0.8143$) mitigate uncertainty on familiar distributions but do not provide a universal safety guarantee under out-of-domain shifts.
-- **Cross-Phase Empirical Synthesis**:
-  - Created `experiments/runs/P09_final_synthesis/summary.json` containing the master comparison of Teacher, Student Baseline, Response KD, and Deployed INT8 Champion across 18 core evaluation metrics.
-  - Authored comprehensive final release report in `reports/phase_09_final_synthesis.md`.
-- **Reproducibility & Verification**:
-  - Authored automated test suite `tests/test_phase_09_final_release.py`.
-  - Cryptographically validated SHA-256 hashes for:
-    - Teacher: `7b80b48404531597f098571e56d53f03676305b57a7938ff27a4389e8fa1d1af`
-    - Student Baseline: `6076d8a2b0f4d5d562b2ce380df91ceb2561b1105b13eeab08a60fe93cce2eee`
-    - Response-KD Champion: `2b935203522c1a58ce94963b251ae80b9a6669a2c1f1c74658a48e36195eb8c6`
-    - Mobile TorchScript Champion: `500ea8b7ed942f16ae59da60b5cab262aebb46f279b2d936bc8f7edf45617200`
-- **Complete Test Suite Validation**:
-  - 100% of project tests passing cleanly (`53 passed`).
+The recorded project work covers dataset preparation, teacher and student training, response/feature/combined distillation, controlled corruption evaluation, validation-fitted calibration and abstention, dynamic quantization, TorchScript export, and Android deployment evaluation. Phase metrics and the final synthesis are stored locally under `experiments/runs/`; these outputs are ignored by Git and are not available in a clean clone. The release documentation is being aligned with the measurement records.
 
-## Repository Status
-All 9 phases (Phase 0 through Phase 9) are fully executed, documented, and frozen.
-The repository is sealed and deployment-ready.
+## Scope and evidence
+
+- No field-collected plant-disease dataset is available; the project makes no field-validation claim.
+- PlantVillage is used for controlled in-domain evaluation and deterministic corruptions.
+- PlantDoc is a public cross-dataset crop benchmark, not a field-collected evaluation set.
+- Six phone screen-recapture examples are qualitative only. One is a documented 99.7% high-confidence accepted error.
+- Reported metrics are historical recorded results; see `experiments/runs/P09_final_synthesis/summary.json` and phase JSON files when present.
 
 ## Next Phase
-None — Project lifecycle complete and frozen.
 
+No additional experiment phase is defined. Reproduction, result regeneration, and corrections to the public release documentation remain in scope.
+
+## Main commands
+
+From the repository root with Python 3.11 and the required datasets/checkpoints:
+
+```powershell
+$env:PYTHONPATH = "src"
+python experiments/scripts/run_robustness_suite.py --device cpu --batch_size 128 --seed 42
+python experiments/scripts/run_calibration_suite.py --device cpu --batch_size 128 --seed 42
+python -m agrirobust.report
+uv run pytest -q
+```
+
+The report command regenerates a comparison table from the stored synthesis JSON; it does not rerun experiments. Full evaluation requires data and checkpoints absent from a clean checkout.

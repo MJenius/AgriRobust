@@ -38,7 +38,7 @@ datasets:
     sot_section: "7.2"
     role: "cross_domain_evaluation"
     allowed_for_training: false
-    allowed_for_cross_domain_eval: true
+    allowed_for_cross_domain_eval: false
     source_url: "https://github.com/pratikkayal/PlantDoc-Dataset"
     detection_source_url: "https://github.com/pratikkayal/PlantDoc-Object-Detection-Dataset"
     expected_modality: "RGB image (detection annotations with 8,921 bounding boxes)"
@@ -103,25 +103,25 @@ datasets:
       split_policy: "Optional external VLM verification"
 
   field_collected:
-    name: "field-collected dataset"
-    purpose: "Real-world smartphone evaluation under authentic field conditions"
+    name: "field-collected dataset (not available)"
+    purpose: "Reserved; no field-collected plant-disease dataset is included or evaluated"
     sot_section: "7.5"
-    role: "field_evaluation_only"
+    role: "not_available"
     allowed_for_training: false
     allowed_for_cross_domain_eval: true
-    source_url: "INTERNAL / PROJECT_GENERATED"
-    expected_modality: "Smartphone camera RGB photos"
-    task: "real_world_field_diagnosis_and_abstention"
-    access_method: "Locally collected smartphone images"
-    license_notes: "Internal project evaluation asset"
-    expected_local_dir: "data/raw/field_collected"
-    canonical_split_manifest: "data/manifests/field_collected_manifest.json"
+    source_url: null
+    expected_modality: null
+    task: "not_evaluated"
+    access_method: null
+    license_notes: null
+    expected_local_dir: null
+    canonical_split_manifest: null
     status:
       source_info: "VERIFIED"
-      exact_image_count: "UNKNOWN — TO BE COLLECTED IN PHASE 9"
-      exact_class_count: "TO_MATCH_CANONICAL_SUBSET_IN_PHASE_1"
-      exact_directory_structure: "TO_BE_DEFINED_IN_PHASE_9"
-      split_policy: "TEST_ONLY"
+      exact_image_count: "NOT AVAILABLE"
+      exact_class_count: "NOT AVAILABLE"
+      exact_directory_structure: "NOT APPLICABLE"
+      split_policy: "NOT EVALUATED"
 
 # Dataset class and label policy established in Phase 1
 label_policy:

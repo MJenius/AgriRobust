@@ -2,7 +2,7 @@
 # AgriRobust Master Project & Experiment Configuration Specification
 #
 # Authoritative reference: PROJECT_SOT.md Section 6, 9, 10, 11, 12, 15, 18
-# Current Phase: Phase 0 (Project contract and environment)
+# Project phase metadata; see CURRENT_PHASE.md for release scope.
 #
 # RULE: Do not choose arbitrary hyper-parameters or architecture decisions that belong
 # to Phase 2+. Explicitly designate them with TO_BE_DEFINED_IN_PHASE_X placeholders.
@@ -10,8 +10,8 @@
 
 project:
   name: "AgriRobust"
-  working_title: "Robust On-Device Crop Disease Diagnosis"
-  phase: 0
+  working_title: "Reliability, Robustness, and Uncertainty Evaluation for On-Device Crop Disease Classification"
+  phase: 10
   version: "0.1.0"
   description: "Compact agricultural CV model with distillation, calibration, and abstention"
 
@@ -335,7 +335,7 @@ phase_08_android_deployment:
 targets:
   parameter_ratio_target: "<= 0.10"       # <=10% of teacher parameters
   model_size_mb_target: "<= 15.0"         # <=15 MB file size
-  retention_field_macro_f1: ">= 0.95"     # >=95% of teacher field-domain macro-F1
+  retention_field_macro_f1: null            # Not evaluated: no field-collected dataset is available.
   offline_inference: true                 # Fully offline Android execution
   phone_latency_ms_target: "< 100.0"      # <100 ms end-to-end where hardware permits
   abstention_benefit: "measurably reduces high-confidence errors"

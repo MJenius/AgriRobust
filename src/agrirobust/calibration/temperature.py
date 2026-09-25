@@ -3,7 +3,7 @@
 Rules:
 - Temperature parameter T > 0 is optimized strictly on the validation set.
 - Temperature scaling preserves raw top-1 class predictions and accuracy exactly.
-- Learned temperature is frozen and transferred unchanged to clean, corrupted, and field domains.
+- Learned temperature is frozen and transferred unchanged to clean and benchmark-shifted domains.
 """
 
 from typing import Any, Dict, Optional, Tuple, Union

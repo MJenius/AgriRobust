@@ -2,7 +2,7 @@
 # AgriRobust Metrics Specification
 #
 # Authoritative reference: PROJECT_SOT.md Section 10, 17, 18
-# Current Phase: Phase 0 (Project contract and environment)
+# Metric definitions for the current benchmark study.
 # ==============================================================================
 
 version: "1.0.0"

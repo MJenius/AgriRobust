@@ -1,27 +1,21 @@
-# AgriRobust Experiments Directory
+# Experiments
 
-This directory stores outputs, checkpoints, metrics, and logs from experiments executed across project phases.
+Phase-specific scripts under `scripts/` train and evaluate the teacher/student models, distillation variants, corruption robustness, calibration/selective prediction, compression, and Android export. Each script has its own CLI entry point; there is no unified command interface.
 
-## Directory Structure
+Recorded metrics are written under `runs/P02_*` through `runs/P09_*`. These run directories are ignored by Git, as are training checkpoints under `checkpoints/`. The current working tree contains local result JSON files, but a clean checkout does not include them. Keep result JSON, configs, and run metadata together when archiving a new run.
 
-```text
-experiments/
-├── checkpoints/       # Model weights (.pt, quantized artifacts)
-├── logs/              # Training and evaluation logs
-└── runs/              # Per-run artifact directories
+## Reproduction requirements
+
+- Python 3.11 and dependencies in `pyproject.toml` / `uv.lock`.
+- The dataset files and manifests expected by each script.
+- The matching trained checkpoints. Checkpoint paths are defined in configs and scripts; the checkpoints are not committed.
+- Run commands from repository root. Set `PYTHONPATH=src` if the package is not installed editable.
+
+The final comparison table can be rendered from the synthesis JSON without running experiments:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m agrirobust.report
 ```
 
-## Run Directory Convention
-
-Every run creates a folder named according to the project experiment naming pattern:
-
-`P<phase:02d>_<role>_<architecture>_<dataset>_<variant>_s<seed>`
-
-Each run directory contains:
-- `config.yaml`: Frozen snapshot of the exact experiment configuration
-- `run_metadata.json`: System info, commit hash, timestamp, seed, hyperparameters
-- `metrics.json`: Final evaluated metrics
-- `training.log`: Text execution log
-- `checkpoints/`: Best and final model weights
-
-> **Phase 0 Status**: No experiments have been executed yet. Model training and evaluation are strictly prohibited during Phase 0.
+See the top-level README for the release scope, reported measurements, commands, and limitations. PlantDoc is a cross-dataset benchmark; no field-collected disease data are present.
