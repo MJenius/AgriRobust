@@ -1,0 +1,118 @@
+{
+  "method": "FX static post-training INT8, onednn",
+  "checkpoint_sha256": "2b935203522c1a58ce94963b251ae80b9a6669a2c1f1c74658a48e36195eb8c6",
+  "deployment_artifact_sha256": "500ea8b7ed942f16ae59da60b5cab262aebb46f279b2d936bc8f7edf45617200",
+  "deployment_size_bytes": 4781462,
+  "torch": "2.14.0+cpu",
+  "engine": "onednn",
+  "device": "cpu",
+  "calibration": "up to 32 randomly selected training images per class, seed 42",
+  "validation_only": true,
+  "initial_trace_attempt": "failed due optional return_features branch; retry used traceable forward wrapper",
+  "candidate_sha256": "2c21d86a97684da7c3454123bfbe43e7ac8341280f57a2e1b4fe451ef8052bc8",
+  "candidate_size_bytes": 1892967,
+  "calibration_images": 1216,
+  "validation_images": 8129,
+  "size_reduction_vs_deployed_pct": 60.41028873595565,
+  "domains": {
+    "clean_val": {
+      "n": 8129,
+      "metrics": {
+        "deployment_android_torchscript": {
+          "accuracy": 0.9927420346906138,
+          "macro_f1": 0.9890166992366535,
+          "ece_T_0.5406": 0.002245335337537604,
+          "nll_T_0.5406": 0.022847259417176247
+        },
+        "fx_static_int8": {
+          "accuracy": 0.28367572887194,
+          "macro_f1": 0.2374164007634714,
+          "ece_T_0.5406": 0.442899403642913,
+          "nll_T_0.5406": 4.809126853942871
+        }
+      }
+    },
+    "gaussian_noise_s5_val": {
+      "n": 8129,
+      "metrics": {
+        "deployment_android_torchscript": {
+          "accuracy": 0.11625046131135441,
+          "macro_f1": 0.07621516506097036,
+          "ece_T_0.5406": 0.6876207512783555,
+          "nll_T_0.5406": 7.638138771057129
+        },
+        "fx_static_int8": {
+          "accuracy": 0.029646943043424776,
+          "macro_f1": 0.013481596172091903,
+          "ece_T_0.5406": 0.7609642442704889,
+          "nll_T_0.5406": 9.996193885803223
+        }
+      }
+    },
+    "defocus_blur_s5_val": {
+      "n": 8129,
+      "metrics": {
+        "deployment_android_torchscript": {
+          "accuracy": 0.24886209865912165,
+          "macro_f1": 0.06928625332367618,
+          "ece_T_0.5406": 0.486274904600001,
+          "nll_T_0.5406": 5.507959365844727
+        },
+        "fx_static_int8": {
+          "accuracy": 0.10825439783491204,
+          "macro_f1": 0.041813627396569186,
+          "ece_T_0.5406": 0.6137258263018639,
+          "nll_T_0.5406": 7.338287353515625
+        }
+      }
+    },
+    "contrast_s5_val": {
+      "n": 8129,
+      "metrics": {
+        "deployment_android_torchscript": {
+          "accuracy": 0.9220076270143929,
+          "macro_f1": 0.8865502239773749,
+          "ece_T_0.5406": 0.02255713538954015,
+          "nll_T_0.5406": 0.24764826893806458
+        },
+        "fx_static_int8": {
+          "accuracy": 0.05092877352687907,
+          "macro_f1": 0.0250994613930949,
+          "ece_T_0.5406": 0.7041978721894935,
+          "nll_T_0.5406": 8.833311080932617
+        }
+      }
+    }
+  },
+  "latency_cpu_ms": {
+    "deployment_android_torchscript": {
+      "mean": 14.926466000033543,
+      "p95": 22.286435004207302
+    },
+    "fx_static_int8": {
+      "mean": 24.31941399932839,
+      "p95": 28.753454994875938
+    }
+  },
+  "status": "COMPLETE",
+  "decision": "REJECTED; no promotion or deployment replacement",
+  "rejection_reasons": [
+    "catastrophic validation accuracy/macro-F1 degradation across clean and severe corruption inputs",
+    "frozen-temperature calibration collapses",
+    "CPU latency is slower than unchanged Android TorchScript artifact",
+    "candidate is host FX/oneDNN serialization and has not been validated on Android runtime"
+  ],
+  "reduced_range_probe": {
+    "validation_sample_n": 512,
+    "seed": 42,
+    "baseline_accuracy": 0.994140625,
+    "baseline_macro_f1": 0.9940375024806998,
+    "candidate_accuracy": 0.232421875,
+    "candidate_macro_f1": 0.1757529085168926,
+    "candidate_size_bytes": 1897631,
+    "candidate_sha256": "858f1d43dfb31f2efb6f8537ec117a65fdb7acf09f07de69123ff8f22a3fbf9f",
+    "artifact": "candidate_fx_static_int8_reduced_range.pt",
+    "decision": "REJECTED; this was a validation-only probe, not a promotion"
+  },
+  "deployment_unchanged": true
+}

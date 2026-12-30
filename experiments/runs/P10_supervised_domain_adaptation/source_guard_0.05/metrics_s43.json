@@ -1,0 +1,190 @@
+{
+  "protocol": "supervised_frozen_student_head_adaptation_not_zero_shot",
+  "seed": 43,
+  "epochs": 20,
+  "source_replay_per_class": 40,
+  "max_source_val_f1_drop": 0.05,
+  "replay_distillation": false,
+  "cached_features_allowed": true,
+  "selection": "PlantDoc validation macro-F1 with PlantVillage validation retention guard",
+  "selected": "target_balanced_with_source_replay",
+  "manifest_sha256": {
+    "plantdoc": "4d70389c5e57b71f80936a72d6358d35ec66401f23ce46f961699ef2b357dfe0",
+    "plantvillage": "00907939d4f2a1b2f2cb4f11b586f85291379f6c3640589ff48fc6571eaaf4a9"
+  },
+  "base_checkpoint_sha256": "2b935203522c1a58ce94963b251ae80b9a6669a2c1f1c74658a48e36195eb8c6",
+  "partition_counts": {
+    "train": 6743,
+    "val": 1643,
+    "test": 452
+  },
+  "excluded_test_overlap": 32,
+  "excluded_missing_hash": 13,
+  "excluded_val_overlap": 0,
+  "validation": {
+    "original": {
+      "samples": 1643,
+      "accuracy": 0.17711503347534996,
+      "macro_f1": 0.13123461246006393
+    },
+    "target_balanced": {
+      "samples": 1643,
+      "accuracy": 0.5611685940353013,
+      "macro_f1": 0.4906570285130183
+    },
+    "target_unweighted": {
+      "samples": 1643,
+      "accuracy": 0.5623858794887401,
+      "macro_f1": 0.49427446471280045
+    },
+    "target_balanced_with_source_replay": {
+      "samples": 1643,
+      "accuracy": 0.55203895313451,
+      "macro_f1": 0.4722178866938591
+    },
+    "target_balanced_blend_0.25": {
+      "samples": 1643,
+      "accuracy": 0.35179549604382226,
+      "macro_f1": 0.24592593240022
+    },
+    "target_balanced_blend_0.5": {
+      "samples": 1643,
+      "accuracy": 0.46865489957395007,
+      "macro_f1": 0.3491111491812523
+    },
+    "target_balanced_blend_0.75": {
+      "samples": 1643,
+      "accuracy": 0.566646378575776,
+      "macro_f1": 0.4752577811541086
+    },
+    "target_unweighted_blend_0.25": {
+      "samples": 1643,
+      "accuracy": 0.36457699330493,
+      "macro_f1": 0.25937453520296516
+    },
+    "target_unweighted_blend_0.5": {
+      "samples": 1643,
+      "accuracy": 0.48204503956177724,
+      "macro_f1": 0.3599440606674651
+    },
+    "target_unweighted_blend_0.75": {
+      "samples": 1643,
+      "accuracy": 0.5648204503956178,
+      "macro_f1": 0.46534567359201034
+    },
+    "target_balanced_with_source_replay_blend_0.25": {
+      "samples": 1643,
+      "accuracy": 0.3493609251369446,
+      "macro_f1": 0.24689770262553118
+    },
+    "target_balanced_with_source_replay_blend_0.5": {
+      "samples": 1643,
+      "accuracy": 0.47413268411442483,
+      "macro_f1": 0.3466976570823471
+    },
+    "target_balanced_with_source_replay_blend_0.75": {
+      "samples": 1643,
+      "accuracy": 0.5508216676810712,
+      "macro_f1": 0.4299060234008674
+    }
+  },
+  "source_validation": {
+    "original": {
+      "samples": 760,
+      "accuracy": 0.9842105263157894,
+      "macro_f1": 0.9841578370731805
+    },
+    "target_balanced": {
+      "samples": 760,
+      "accuracy": 0.718421052631579,
+      "macro_f1": 0.6823214010424176
+    },
+    "target_unweighted": {
+      "samples": 760,
+      "accuracy": 0.618421052631579,
+      "macro_f1": 0.5651728180648007
+    },
+    "target_balanced_with_source_replay": {
+      "samples": 760,
+      "accuracy": 0.9802631578947368,
+      "macro_f1": 0.9802777058972431
+    },
+    "target_balanced_blend_0.25": {
+      "samples": 760,
+      "accuracy": 0.9842105263157894,
+      "macro_f1": 0.9840674230918133
+    },
+    "target_balanced_blend_0.5": {
+      "samples": 760,
+      "accuracy": 0.9605263157894737,
+      "macro_f1": 0.9596098381261389
+    },
+    "target_balanced_blend_0.75": {
+      "samples": 760,
+      "accuracy": 0.8723684210526316,
+      "macro_f1": 0.8656013822781962
+    },
+    "target_unweighted_blend_0.25": {
+      "samples": 760,
+      "accuracy": 0.9828947368421053,
+      "macro_f1": 0.9827048690976804
+    },
+    "target_unweighted_blend_0.5": {
+      "samples": 760,
+      "accuracy": 0.9302631578947368,
+      "macro_f1": 0.9268692256352045
+    },
+    "target_unweighted_blend_0.75": {
+      "samples": 760,
+      "accuracy": 0.8026315789473685,
+      "macro_f1": 0.7847029426008186
+    },
+    "target_balanced_with_source_replay_blend_0.25": {
+      "samples": 760,
+      "accuracy": 0.9881578947368421,
+      "macro_f1": 0.988117573483427
+    },
+    "target_balanced_with_source_replay_blend_0.5": {
+      "samples": 760,
+      "accuracy": 0.9881578947368421,
+      "macro_f1": 0.9881192192488726
+    },
+    "target_balanced_with_source_replay_blend_0.75": {
+      "samples": 760,
+      "accuracy": 0.9828947368421053,
+      "macro_f1": 0.9827859863938505
+    }
+  },
+  "plantdoc_official_test": {
+    "original": {
+      "samples": 452,
+      "accuracy": 0.25,
+      "macro_f1": 0.18322744111701636
+    },
+    "selected": {
+      "samples": 452,
+      "accuracy": 0.5707964601769911,
+      "macro_f1": 0.5687539499507106
+    }
+  },
+  "plantvillage_test_sample": {
+    "original": {
+      "samples": 760,
+      "accuracy": 0.9881578947368421,
+      "macro_f1": 0.9880366463705429
+    },
+    "selected": {
+      "samples": 760,
+      "accuracy": 0.9828947368421053,
+      "macro_f1": 0.9828348356130107
+    }
+  },
+  "limitations": [
+    "Target-domain labels used for training; not comparable to zero-shot PlantDoc score.",
+    "Original PlantDoc test partition was included in historical zero-shot evaluation.",
+    "Exact hashes and filenames checked; perceptual near-duplicates are not ruled out.",
+    "PlantVillage test is a stratified sample, not full clean test.",
+    "No Android export or field validation performed."
+  ],
+  "candidate_sha256": "996dd21f56f0f7e655cd97f8af31c2262aa2e4742193deca7697951dc5e4e373"
+}

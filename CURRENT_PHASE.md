@@ -18,7 +18,12 @@ The recorded project work covers dataset preparation, teacher and student traini
 
 ## Next Phase
 
-No additional experiment phase is defined. Reproduction, result regeneration, and corrections to the public release documentation remain in scope.
+Phase 10 investigates supervised target-domain head adaptation while preserving the
+original zero-shot PlantDoc evaluation unchanged. It uses the original PlantDoc
+object-detection train/test split, with photograph-grouped validation within the
+training partition and quarantine of exact crop-hash or filename overlaps.
+The original response-KD student remains the deployment baseline until the new
+candidate is independently assessed for source-domain retention and mobile export.
 
 ## Main commands
 
@@ -28,6 +33,7 @@ From the repository root with Python 3.11 and the required datasets/checkpoints:
 $env:PYTHONPATH = "src"
 python experiments/scripts/run_robustness_suite.py --device cpu --batch_size 128 --seed 42
 python experiments/scripts/run_calibration_suite.py --device cpu --batch_size 128 --seed 42
+python experiments/scripts/run_domain_adaptation.py --threads 4 --batch-size 64 --epochs 20
 python -m agrirobust.report
 uv run pytest -q
 ```

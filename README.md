@@ -39,6 +39,43 @@ Values below are transcribed from [`summary.json`](experiments/runs/P09_final_sy
 
 The student has 5.59% of the teacher's parameters. Response KD improved PlantDoc crop macro-F1 over the supervised student (0.1791 vs 0.1298) while reducing its recorded corruption mRCE from 100.00% to 79.87% (lower is better; normalized to the supervised student). Clean accuracy remains high on the controlled PlantVillage split, while all models show a large gap on PlantDoc. PlantDoc results are cross-dataset benchmark measurements, not evidence of agricultural field performance.
 
+### Separate supervised target-domain adaptation
+
+Phase 10 evaluates a frozen MobileNetV3-Small backbone with alternative classifier
+heads trained using the original PlantDoc training partition. Photo-grouped
+validation selects among the original head, target-only heads, and a head with
+PlantVillage training replay. Exact crop-hash and filename overlaps are quarantined
+before fitting; crops without a verified training hash are also quarantined.
+The original PlantDoc test partition is scored only after selection.
+
+These measurements are **not zero-shot generalization results** and must not be
+compared directly with Phase 9's 8,883-crop evaluation. The source-domain test
+sample estimates retention; it is not the full PlantVillage test. The candidate
+does not replace the frozen Android deployment or its calibration constants.
+
+Run locally with the existing datasets and response-KD checkpoint:
+
+```powershell
+python experiments/scripts/run_domain_adaptation.py --threads 4 --batch-size 64 --epochs 20
+```
+
+Outputs: `experiments/runs/P10_supervised_domain_adaptation/` (local/ignored).
+
+The initial exploratory run (seed 42) improved accuracy from 25.00% to 57.74%
+and macro-F1 from 0.1832 to 0.5716 on the same 452 official PlantDoc test crops,
+but PlantVillage sampled-test macro-F1 fell from 0.9854 to 0.5545. That
+unguarded candidate is not suitable for promotion. A subsequent guarded run
+(seed 43, maximum source-validation macro-F1 drop 0.05) selected a candidate
+whose source-validation macro-F1 drop was 0.0039; on the 452 PlantDoc test crops,
+accuracy was 0.2500 to 0.5708 and macro-F1 was 0.1832 to 0.5688, while the
+760-image PlantVillage sample macro-F1 was 0.9880 to 0.9828. These remain
+exploratory outcomes: the PlantDoc test partition was used in the historical
+zero-shot evaluation, exact hash/filename checks do not exclude perceptual
+near-duplicates, and the PlantVillage result is sampled. The adapted candidate
+is not promoted or deployed; the original checkpoint remains unchanged. An
+independently reserved target holdout is required for a confirmatory claim.
+See [Phase 10](reports/phase_10_supervised_adaptation.md).
+
 ## Robustness and uncertainty
 
 The controlled corruption suite applies seven deterministic families (brightness, contrast, defocus blur, Gaussian noise, JPEG compression, resolution reduction, occlusion), each at five configured severities, to existing PlantVillage test images. The configuration and per-model measurements are stored in [`P05 metrics`](experiments/runs/P05_robustness_evaluation/metrics.json). These perturbations do not model all natural image shifts.
